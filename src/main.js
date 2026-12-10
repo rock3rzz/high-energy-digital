@@ -539,7 +539,14 @@ async function start() {
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; clock += dt;
     if (locked && autoTo !== null && (throwing || now - lockAt > 1800)) { target = Math.min(autoTo, target + raw * (throwing ? 0.42 : 0.075)); if (target >= autoTo) { autoTo = null; throwing = false; } }
     const endLeg = !throwing && Math.min(prog, target) > 0.755 && Math.max(prog, target) > 0.8;
-    prog += (target - prog) * (1 - Math.exp(-raw * (throwing ? 3.2 : endLeg ? 0.62 : 1.15)));
+    if (endLeg) {
+      const d = (target - prog) * (1 - Math.exp(-raw * 0.9)), cap = (prog > 0.79 && prog < 0.87 ? 0.028 : 0.045) * raw;
+      prog += Math.max(-cap, Math.min(cap, d));
+    } else {
+      let d = (target - prog) * (1 - Math.exp(-raw * (throwing ? 3.2 : 1.15)));
+      if (!throwing && prog > 0.485 && prog < 0.59) { const cap = 0.04 * raw; d = Math.max(-cap, Math.min(cap, d)); }
+      prog += d;
+    }
     const p = prog;
     mouseS.lerp(mouse, 1 - Math.exp(-raw * 3));
 
@@ -575,7 +582,7 @@ async function start() {
     U.uHDim.value = 1 - crisp;
     FIN.uniforms.uFlash.value = flash * flash * 0.45;
     FIN.uniforms.uTime.value = clock;
-    const half = p < 0.8 ? sm(lin(p, 0.5, 0.56)) : 1 - sm(lin(p, 0.832, 0.852));
+    const half = p < 0.79 ? sm(lin(p, 0.495, 0.58)) : 1 - sm(lin(p, 0.80, 0.865));
     FIN.uniforms.uHalf.value = half;
     bloom.strength = (0.5 + heat * 0.55 + flash * 0.6) * (1 - fin * 0.45) + back * hb * 0.22;
     document.body.classList.toggle('light', half > 0.55);
