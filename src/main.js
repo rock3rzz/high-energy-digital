@@ -216,8 +216,11 @@ async function start() {
   let W = 1, H = 1, finalD = 9, finalY = 0.9;
   const LF = await makeLogoGrid();
   scene.add(LF.pts);
+  let lastVW = 0;
   function resize() {
     W = innerWidth; H = innerHeight;
+    if (!document.body.classList.contains('free') || W !== lastVW) document.documentElement.style.setProperty('--vh', (H / 100) + 'px');
+    lastVW = W;
     renderer.setSize(W, H, false); composer.setSize(W, H);
     bloom.resolution.set(W * DPR * 0.5, H * DPR * 0.5);
     camera.aspect = W / H; camera.updateProjectionMatrix();
@@ -300,6 +303,7 @@ async function start() {
 
   const quoteEls = [...qWrap.children];
   resize(); addEventListener('resize', () => { resize(); fitWall(); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (Math.abs(innerHeight - H) > 1 || innerWidth !== W) { resize(); fitWall(); } });
 
   let clock = 0;
   function drawLine(L, p) {
@@ -366,7 +370,7 @@ async function start() {
   const atGate = () => !locked && prog > GATE - 0.03;
   const STOPS = [0.05, LOGO_STOP, GATE, 0.615, 0.675, 0.765, 0.975];
   const END = 0.975;
-  let lastStep = 0, lastDir = 0, lastWheel = 0, lastMag = 0, lastSign = 0, acc = 0, needGap = false;
+  let lastStep = 0, lastDir = 0, lastWheel = 0, lastMag = 0, lastSign = 0, acc = 0, needGap = false, holdUntil = 0;
   function step(dir) {
     const now = performance.now();
     if (autoTo !== null) {
@@ -388,15 +392,22 @@ async function start() {
     if (free === v) return;
     free = v; document.body.classList.toggle('free', v);
     loadWall();
-    if (!v) { scrollTo(0, 0); sy.cur = sy.to = 0; sy.moving = false; needGap = true; acc = 0; }
+    if (!v) { scrollTo(0, 0); sy.cur = sy.to = 0; sy.moving = false; needGap = true; acc = 0; holdUntil = performance.now() + 900; }
   }
-  function glideTo(y) { sy.cur = scrollY; sy.to = clamp(y, 0, document.documentElement.scrollHeight - H); sy.moving = true; }
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  function glideTo(y) {
+    const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    const to = clamp(y, 0, max);
+    if (coarse) { sy.moving = false; sy.cur = sy.to = to; sy.mine = false; scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' }); return; }
+    sy.cur = scrollY; sy.to = to; sy.moving = true; sy.stall = 0;
+  }
   function intent(delta, now) {
     const gap = now - lastWheel; lastWheel = now;
     const mag = Math.abs(delta);
     const sg = Math.sign(delta);
     const fresh = gap > 170 || (mag > lastMag * 1.8 && mag > 24) || sg !== lastSign;
     lastMag = mag; lastSign = sg;
+    if (now < holdUntil) { acc = 0; return 0; }
     if (needGap) { if (gap > 170) needGap = false; else return 0; }
     if (fresh) acc = 0;
     acc += delta;
@@ -414,7 +425,7 @@ async function start() {
       e.preventDefault();
       const gap = now - lastWheel; lastWheel = now;
       if (sy.cur <= 1 && sy.to <= 1 && d < 0) { if (gap > 170 || !sy.moving) setFree(false); return; }
-      sy.to = clamp(sy.to + d, 0, document.documentElement.scrollHeight - H);
+      sy.to = clamp(sy.to + d, 0, Math.max(0, document.documentElement.scrollHeight - innerHeight));
       sy.moving = true;
       return;
     }
@@ -428,6 +439,7 @@ async function start() {
   let tStartY = null, tLastY = null, tMoved = false;
   addEventListener('touchstart', (e) => {
     const t = e.touches[0];
+    if (free) { sy.moving = false; sy.cur = sy.to = scrollY; }
     if (e.target.closest && e.target.closest('a,button,input,textarea,label,select,.menu-panel')) { tStartY = null; return; }
     tStartY = tLastY = t.clientY; tMoved = false;
     if (!free && !e.target.closest('.dock,.hud,.below,.menu-panel') && !locked && target >= GATE - 1e-4) holding = true;
@@ -715,6 +727,9 @@ async function start() {
     wave.setAttribute('d', d);
     if (beginV > 0.01) { const ba = bHover ? 3 : 1.4; let d2 = 'M0 8'; for (let x = 0; x <= 40; x += 2) d2 += ` L${x} ${(8 + Math.sin(x * 0.5 + clock * 3) * ba).toFixed(2)}`; bwave.setAttribute('d', d2); }
 
+    if (free && sy.moving) {
+      if (Math.abs(scrollY - sy.cur) > 3) { if (++sy.stall > 4) { sy.cur = sy.to = scrollY; sy.moving = false; } } else sy.stall = 0;
+    }
     if (free && sy.moving) {
       sy.cur += (sy.to - sy.cur) * (1 - Math.exp(-raw * (reduce ? 30 : 9)));
       if (Math.abs(sy.to - sy.cur) < 0.5) { sy.cur = sy.to; sy.moving = false; }
