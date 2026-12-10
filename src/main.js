@@ -30,8 +30,7 @@ const DARK = [
   [0.12, 0.3, 'Your buyers are on all of these. So is our work.', 'cap']
 ];
 const LIGHT = [
-  [0.565, 0.662, 'Selected work for security firms, technology teams and creators', 'top'],
-  [0.71, 0.82, 'In our clients’ words', 'top']
+  [0.565, 0.662, 'Selected work for security firms, technology teams and creators', 'top']
 ];
 const QUOTES = [
   { q: 'Results started off slow, but once they started coming through, we couldn’t stop the traffic to our site and socials! Highly recommended. Get in touch and start winning!', n: 'David Lee', c: 'The Safer Internet Project' },
@@ -275,7 +274,30 @@ async function start() {
   const fitWall = () => { ws = 1; };
   wallEl.querySelectorAll('img').forEach((im) => im.addEventListener('load', fitWall));
   const qWrap = $('#quotes');
-  qWrap.innerHTML = QUOTES.map((c) => `<figure class="quote"><blockquote>${c.q}</blockquote><figcaption>${c.n}<span>${c.c}</span></figcaption></figure>`).join('');
+  const STARS = `<div class="stars" role="img" aria-label="Rated 5 out of 5">${'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.5l6.1-.7z"/></svg>'.repeat(5)}</div>`;
+  qWrap.innerHTML = QUOTES.map((c) => `<figure class="quote">${STARS}<blockquote>${c.q}</blockquote><figcaption>${c.n}<span>${c.c}</span></figcaption></figure>`).join('');
+  const pullEl = document.createElement('figure'); pullEl.className = 'pull'; pullEl.setAttribute('aria-hidden', 'true');
+  pullEl.innerHTML = `<p class="pq">“…once they started coming through, we couldn’t stop the <span class="nw">traffic <span class="im im-graph"><canvas></canvas></span></span> to our site and <span class="nw">socials <span class="im im-fan"><img src="./work/tsip-30-days.webp" alt=""><img src="./work/tsip-hackathon-call.webp" alt=""><img src="./work/tsip-red-flags.webp" alt=""></span>”</span></p><figcaption>${STARS}<span>David Lee, The Safer Internet Project</span></figcaption>`;
+  document.body.appendChild(pullEl);
+  const pullIms = [...pullEl.querySelectorAll('.im')], graphCv = pullEl.querySelector('.im-graph canvas');
+  function drawGraph(tm) {
+    const r = graphCv.getBoundingClientRect(); if (r.width < 2) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (graphCv.width !== w || graphCv.height !== h) { graphCv.width = w; graphCv.height = h; }
+    const g = graphCv.getContext('2d'); g.clearRect(0, 0, w, h);
+    const cols = 11, rows = 6, sx = w / cols, sy = h / rows, rad = Math.min(sx, sy) * 0.3;
+    const cyc = (tm % 6) / 6;
+    for (let c = 0; c < cols; c++) {
+      const grow = cyc > 0.86 ? 1 - (cyc - 0.86) / 0.14 * 0.85 : Math.min(1, Math.max(0, cyc * 2.6 - c / cols * 0.9));
+      const hgt = Math.round((0.12 + Math.pow((c + 1) / cols, 2.1) * 0.88) * rows * grow);
+      for (let k = 0; k < rows; k++) {
+        const on = k < hgt, top = k === hgt - 1;
+        g.fillStyle = on ? (top ? '#ff4fcf' : 'rgba(215,61,191,.85)') : 'rgba(42,15,37,.07)';
+        g.beginPath(); g.arc((c + 0.5) * sx, h - (k + 0.5) * sy, on && top ? rad * 1.25 : rad, 0, 7); g.fill();
+      }
+    }
+  }
+
   const quoteEls = [...qWrap.children];
   resize(); addEventListener('resize', () => { resize(); fitWall(); });
 
@@ -324,6 +346,15 @@ async function start() {
     const t = lin(p, 0.705, 0.86);
     qWrap.style.visibility = t > 0 && t < 1 ? 'visible' : 'hidden';
     const leave = sm(lin(t, 0.52, 0.95));
+    pullEl.style.visibility = t > 0 && t < 1 ? 'visible' : 'hidden';
+    if (t > 0 && t < 1) {
+      const pe = sm(lin(t, 0.0, 0.14)), po = 1 - sm(lin(t, 0.55, 0.85));
+      pullEl.style.opacity = (pe * po).toFixed(3);
+      pullEl.style.transform = `translate3d(-50%,${((1 - pe) * 40 - leave * H * 0.38).toFixed(1)}px,0)`;
+      pullEl.style.filter = pe > 0.99 ? 'none' : `blur(${((1 - pe) * 10).toFixed(1)}px)`;
+      pullIms.forEach((el, i) => { const o = sm(lin(t, 0.08 + i * 0.05, 0.2 + i * 0.05)); el.style.setProperty('--o', o.toFixed(3)); });
+      drawGraph(clock);
+    }
     quoteEls.forEach((el, i) => {
       const enter = sm(lin(t, 0.03 + i * 0.06, 0.22 + i * 0.06));
       el.style.opacity = (enter * (1 - sm(lin(t, 0.62 + i * 0.04, 0.9 + i * 0.03)))).toFixed(3);

@@ -688,3 +688,25 @@ body.near-foot .dock{opacity:0;pointer-events:none}
 
 .b-note{font:400 11px/1 "Archivo",sans-serif;font-stretch:110%;color:var(--muted);opacity:.75;margin:-2px 0 6px}
 .ff .devices{perspective:none}.ff .wall{transform-style:flat}.ff .tile{will-change:auto}
+.pull{position:fixed;left:50%;top:clamp(80px,10.5vh,116px);width:min(1180px,90vw);z-index:4;margin:0;visibility:hidden;opacity:0;text-align:center;pointer-events:none;will-change:transform,opacity}
+.pq{font-family:"Archivo",sans-serif;font-weight:560;font-stretch:108%;font-size:clamp(30px,3.3vw,58px);line-height:1.1;letter-spacing:-.03em;color:var(--plum);text-wrap:balance}
+.im{display:inline-block;position:relative;height:.8em;vertical-align:-.08em;width:calc(var(--w) * var(--o,0));margin:0 calc(.12em * var(--o,0))}
+.im-graph{--w:2.3em;overflow:hidden}
+.im-graph canvas{position:absolute;left:0;top:0;width:2.3em;height:100%;display:block}
+.im-fan{--w:1.9em;height:.98em;vertical-align:-.2em}
+.im-fan img{position:absolute;left:50%;bottom:0;height:100%;width:auto;aspect-ratio:4/5;object-fit:cover;border-radius:.07em;box-shadow:0 .14em .3em -.12em rgba(42,15,37,.5);transform-origin:50% 100%;opacity:var(--o,0)}
+.im-fan img:nth-child(1){transform:translateX(-50%) translateX(calc(-.36em * var(--o,0))) rotate(calc(-13deg * var(--o,0)))}
+.im-fan img:nth-child(2){transform:translateX(-50%) translateY(calc(-.04em * var(--o,0)));z-index:1}
+.im-fan img:nth-child(3){transform:translateX(-50%) translateX(calc(.36em * var(--o,0))) rotate(calc(13deg * var(--o,0)))}
+.pull figcaption{margin-top:20px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:15px;font-weight:500;color:rgba(42,15,37,.72)}
+.stars{display:inline-flex;gap:3px;line-height:0}
+.stars svg{width:15px;height:15px;fill:#d73dbf}
+.quote .stars{margin-bottom:14px}
+.quote .stars svg{width:14px;height:14px}
+.quotes{top:calc(clamp(80px,10.5vh,116px) + clamp(196px,25vh,250px))}
+@media (max-width:760px){.pull{top:84px;width:90vw}.pq{font-size:24px;line-height:1.14}.pull figcaption{margin-top:12px;font-size:12px;flex-direction:column;gap:6px}.quotes{top:calc(84px + 196px)}.quote .stars{margin-bottom:8px}.quote .stars svg{width:12px;height:12px}}
+.nw{white-space:nowrap}
+.quotes{top:calc(clamp(80px,10.5vh,116px) + clamp(250px,32vh,310px))}
+.pq{font-size:clamp(30px,3.1vw,56px)}
+@media (max-width:760px){.pq{font-size:24px}.quotes{top:calc(84px + 205px)}}
+@media (max-width:760px){.quotes .quote:first-child{display:none}}
