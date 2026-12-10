@@ -687,3 +687,4 @@ body.near-foot .dock{opacity:0;pointer-events:none}
 .b-quiet:hover,.b-quiet:focus-visible{color:#f6e8f2}
 
 .b-note{font:400 11px/1 "Archivo",sans-serif;font-stretch:110%;color:var(--muted);opacity:.75;margin:-2px 0 6px}
+.ff .devices{perspective:none}.ff .wall{transform-style:flat}.ff .tile{will-change:auto}

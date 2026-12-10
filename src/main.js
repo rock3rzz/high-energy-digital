@@ -257,6 +257,15 @@ async function start() {
   const OTHER = ['ta-tuxedo', 'st-123456', 'video-phone', 'securitribe-saas', 'ta-knight', 'st-compliance-debt', 'video-password', 'st-password123', 'techarmour-cover', 'st-leadership', 'video-fake-dive', 'securitribe-supplier', 'video-horse', 'st-audit-ready'];
   const ALL = [];
   TSIP.forEach((n, i) => { ALL.push(n); OTHER.forEach((m, k) => { if (Math.floor((k + 0.5) * TSIP.length / OTHER.length) === i) ALL.push(m); }); });
+  const BASE = ALL.slice(); const REP = mobile ? 2 : 3;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let r = 1; r < REP; r++) {
+    const pool = BASE.slice();
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const recent = ALL.slice(-12);
+    pool.sort((a, b) => (recent.includes(a) ? 1 : 0) - (recent.includes(b) ? 1 : 0));
+    ALL.push(...pool);
+  }
   const altFor = (n) => (n.startsWith('tsip') ? 'Social post for The Safer Internet Project' : n.startsWith('ta-') || n.startsWith('techarmour') ? 'Video and content for TechArmour' : n.startsWith('st-') || n.startsWith('securitribe') ? 'Campaign post for Securitribe' : 'Short-form video still');
   let wallLoaded = false;
   const loadWall = () => { if (wallLoaded) return; wallLoaded = true; devWrap.querySelectorAll('img[data-src]').forEach((im) => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
@@ -287,23 +296,28 @@ async function start() {
     return mx;
   }
 
+  let wallDrift = 0, lastRaw = 0;
+  const isFF = /firefox/i.test(navigator.userAgent);
+  if (isFF) document.body.classList.add('ff');
   function drawDevices(p) {
     const ein = sm(lin(p, 0.565, 0.615)), mid = sm(lin(p, 0.615, 0.675)), eout = sm(lin(p, 0.68, 0.725));
     const vis = Math.min(1, ein * 1.4) * (1 - sm(lin(p, 0.695, 0.725)));
     devWrap.style.visibility = vis > 0.001 ? 'visible' : 'hidden';
+    if (vis <= 0.001) wallDrift = 0;
     devWrap.style.pointerEvents = ein > 0.98 && eout < 0.02 ? 'auto' : 'none';
     devWrap.style.setProperty('--mt', (21 - mid * 11).toFixed(2) + '%');
     if (vis <= 0.001) return;
-    const pan = mix(H * 0.42, 0, ein) - mid * H * 0.55 - eout * H * 0.7;
+    if (vis > 0.001) wallDrift = Math.min(wallDrift + lastRaw * (mobile ? 16 : 22), H * 2.2); 
+    const pan = mix(H * 0.42, 0, ein) - mid * H * 0.55 - eout * H * 0.7 - wallDrift;
     const px = mouseS.x * -W * 0.025, py = mouseS.y * H * 0.02;
-    wallEl.style.transform = `translate(-50%,-50%) translate3d(${px.toFixed(1)}px,${(pan + py).toFixed(1)}px,0) rotateX(${(mix(30, 14, ein) - mid * 4).toFixed(2)}deg) rotateZ(${mix(-4, -2, ein).toFixed(2)}deg) translate3d(0,0,${mix(-420, 0, ein).toFixed(1)}px)`;
+    wallEl.style.transform = `translate(-50%,-50%) translate3d(${px.toFixed(1)}px,${(pan + py).toFixed(1)}px,0) rotateX(${isFF ? 0 : (mix(30, 14, ein) - mid * 4).toFixed(2)}deg) rotateZ(${mix(-4, -2, ein).toFixed(2)}deg) ${isFF ? `scale(${mix(0.82, 1, ein).toFixed(3)})` : `translate3d(0,0,${mix(-420, 0, ein).toFixed(1)}px)`}`;
     wallEl.style.opacity = vis.toFixed(3);
     const n = tiles.length;
     tiles.forEach((el, i) => {
       const k = ((i * 7) % n) / n;
       const e = sm(clamp((ein - k * 0.4) / 0.6));
       el.style.opacity = e.toFixed(3);
-      el.style.transform = `translate3d(0,${((1 - e) * 60).toFixed(1)}px,${((1 - e) * -260).toFixed(1)}px)`;
+      el.style.transform = isFF ? `translateY(${((1 - e) * 60).toFixed(1)}px)` : `translate3d(0,${((1 - e) * 60).toFixed(1)}px,${((1 - e) * -260).toFixed(1)}px)`;
     });
   }
   function drawQuotes(p) {
@@ -527,7 +541,7 @@ async function start() {
     ftAvg += (raw * 1000 - ftAvg) * 0.05;
     if (clock < 2.5) return;
     slowFor = ftAvg > 24 ? slowFor + raw : Math.max(0, slowFor - raw * 0.5);
-    if (slowFor > 1.6 && qLevel < 3) {
+    if (slowFor > 1.6 && qLevel < 2) {
       qLevel++; slowFor = 0;
       if (qLevel === 1) DPR = Math.max(1, DPR * 0.8);
       if (qLevel === 2) DPR = 1;
@@ -536,7 +550,7 @@ async function start() {
     }
   }
   function frame(now) {
-    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; clock += dt;
+    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; clock += dt; lastRaw = dt;
     if (locked && autoTo !== null && (throwing || now - lockAt > 1800)) { target = Math.min(autoTo, target + raw * (throwing ? 0.42 : 0.075)); if (target >= autoTo) { autoTo = null; throwing = false; } }
     const endLeg = !throwing && Math.min(prog, target) > 0.755 && Math.max(prog, target) > 0.8;
     if (endLeg) {
