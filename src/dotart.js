@@ -129,13 +129,32 @@ function sprite(rgb) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const live = new Set();
 
+// CryptoRot lock: the corroded corner breaks off cube by cube, then grows back.
+// [left, top, width, height] in logo dots, in the order they go. The loose cube goes first.
+const CUBES = [[35, 54, 9, 8], [25, 53, 5, 5], [30, 48, 5, 5], [30, 43, 5, 5], [20, 53, 5, 5], [25, 48, 5, 5]];
+function tagCubes(st, w, h) {
+  for (const d of st.dots) {
+    const i = Math.floor(d.x * w), j = Math.floor(d.y * h);
+    const n = CUBES.findIndex(([x, y, cw, ch]) => i >= x && i < x + cw && j >= y && j < y + ch);
+    if (n >= 0) { const [x, y] = CUBES[n]; d.cube = { n, dx: (n ? 46 - x : 12) / w, dy: (n ? 56 - y : 0) / h }; }
+  }
+}
+// One cube's journey: rest, tumble out to the lower right while fading, then fade back in place.
+function crumble(c, t) {
+  const p = (((t - c.n * 0.4) % 8) + 8) % 8;
+  if (p < 3) return [0, 0, 1];
+  if (p < 4.8) { const k = (p - 3) / 1.8; return [c.dx * k, c.dy * k * k, 1 - k * k * k]; }
+  if (p < 5.4) return [0, 0, 0];
+  const k = Math.min(1, (p - 5.4) / 0.9); return [0, 0, k * k * (3 - 2 * k)];
+}
+
 export function mountDotArt(canvas) {
   const kind = canvas.dataset.art, pal = (PAL[canvas.dataset.pal] || PAL.mag).map(hexRgb);
   const G = +canvas.dataset.grid || 30;
   let dots;
   const st = { canvas, hover: 0, hv: 0, vis: false, dots: [], G, pal, kind, t0: Math.random() * 10 };
   if (kind === 'ring') dots = LOGO.map(([x, y, r]) => ({ x: x * 0.46 + 0.5, y: -y * 0.46 + 0.5, v: Math.min(1, 0.35 + r * 22), ring: Math.hypot(x, y) }));
-  else if (kind === 'img') { st.pending = true; const im = new Image(); im.onload = () => { const r = sampleImage(im, G); st.dots = r.dots; st.aspect = r.aspect; st.cols = r.cols; st.pending = false; }; im.src = canvas.dataset.src; dots = []; }
+  else if (kind === 'img') { st.pending = true; const im = new Image(); im.onload = () => { const r = sampleImage(im, G); st.dots = r.dots; st.aspect = r.aspect; st.cols = r.cols; if (canvas.dataset.fx === 'crumble') tagCubes(st, im.width, im.height); st.pending = false; }; im.src = canvas.dataset.src; dots = []; }
   else if (kind === 'text') {
     st.pending = true; dots = [];
     const build = () => {
@@ -174,14 +193,16 @@ function draw(st, t, dt) {
       const cx = d.x - 0.5, cy = d.y - 0.5; px = 0.5 + cx * Math.cos(a) - cy * Math.sin(a); py = 0.5 + cx * Math.sin(a) + cy * Math.cos(a);
       r = size * 0.0105 * (0.4 + d.v);
     }
+    let fade = 1;
+    if (d.cube && !reduce) { const [mx, my, f] = crumble(d.cube, t); if (f < 0.02) continue; px += mx; py += my; fade = f; }
     const wv = 0.5 + 0.5 * Math.sin(tt * 1.7 - (d.x * 0.8 + d.y) * 7.5);
     const lit = Math.min(1, (0.55 + 0.35 * wv * wv) * (0.8 + 0.2 * d.v) + st.hv * 0.12);
     const col = d.c ? lerpC(d.c, [255, 255, 255], wv * 0.1 * lit) : (lit < 0.6 ? lerpC(c0, c1, lit / 0.6) : lerpC(c1, c2, (lit - 0.6) / 0.4));
     if (st.aspect) r = cell * 0.44 * (0.3 + 0.7 * d.v);
     const X = ox + px * bw, Y = oy + py * bh, rr2 = r * (0.92 + 0.12 * wv + st.hv * 0.06);
     const g = rr2 * (2.2 + st.hv * 0.6);
-    if (st.kind !== 'ring') { x.globalAlpha = 0.35 + 0.35 * lit; x.drawImage(sprite(col), X - g, Y - g, g * 2, g * 2); }
-    x.globalAlpha = 0.45 + 0.55 * lit; x.fillStyle = `rgb(${col.join(',')})`; x.beginPath(); x.arc(X, Y, rr2, 0, 6.2832); x.fill();
+    if (st.kind !== 'ring') { x.globalAlpha = (0.35 + 0.35 * lit) * fade; x.drawImage(sprite(col), X - g, Y - g, g * 2, g * 2); }
+    x.globalAlpha = (0.45 + 0.55 * lit) * fade; x.fillStyle = `rgb(${col.join(',')})`; x.beginPath(); x.arc(X, Y, rr2, 0, 6.2832); x.fill();
   }
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
 }
