@@ -9,6 +9,7 @@ import { makeLogoGrid } from './logofield.js';
 import { mountDotArt } from './dotart.js';
 import { initFoot, initInline } from './foot.js';
 import { startPlain } from './plain.js';
+import { WEB3FORMS_KEY } from './formkey.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -517,7 +518,6 @@ async function start() {
   document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goSection(a.dataset.go); }));
   document.querySelectorAll('canvas.art').forEach(mountDotArt);
   initFoot(() => glideTo(0)); initInline();
-  const WEB3FORMS_KEY = '';
   const form = $('#enquiry'), fstatus = $('#fstatus');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -540,7 +540,7 @@ async function start() {
     }
     const btn = form.querySelector('.send'); btn.disabled = true; fstatus.textContent = 'Sending…';
     try {
-      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'New enquiry from ' + name, from_name: 'highenergydigital.com', name, email, company, needs, message: msg }) });
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'New enquiry from ' + name, from_name: 'highenergydigital.com', name, email, company, needs, engagement: fd.get('engagement') || 'Not specified', message: msg }) });
       const j = await r.json();
       if (!j.success) throw new Error();
       form.reset(); snd.play('sent', 0.45); fstatus.textContent = 'Sent. We’ll reply the same day.';
