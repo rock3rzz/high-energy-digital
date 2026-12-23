@@ -8,6 +8,7 @@ import { Sound } from './sound.js';
 import { makeLogoGrid } from './logofield.js';
 import { mountDotArt } from './dotart.js';
 import { initFoot, initInline } from './foot.js';
+import { startPlain } from './plain.js';
 
 const $ = (s) => document.querySelector(s);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -41,7 +42,7 @@ const QUOTES = [
 const canvas = $('#gl');
 let renderer = null;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) {}
-if (renderer) start();
+if (renderer) start(); else startPlain();
 
 async function start() {
   let DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);

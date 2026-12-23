@@ -716,3 +716,10 @@ body.free::after{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;
 body.free .hud,body.free .dock{z-index:10}
 body.free .hud{background:#0a0308}
 body.free .hud::before{content:"";position:absolute;left:0;right:0;top:100%;height:36px;background:linear-gradient(180deg,#0a0308,rgba(10,3,8,0));pointer-events:none}
+
+/* No WebGL: skip the film and show the page */
+.no-gl #gl,.no-gl .gate,.no-gl .hint,.no-gl .devices,.no-gl .quotes,.no-gl .hmark,.no-gl #begin,.no-gl #skip,.no-gl #snd,.no-gl .menu-panel li:has([data-go="replay"]){display:none!important}
+.no-gl .below{display:block!important;margin-top:0!important}
+.no-gl .final{position:relative!important;opacity:1!important;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:0 22px;transform:none}
+.no-gl .final h1,.no-gl .final .fsub{position:static;transform:none;margin-bottom:0}
+.no-gl #ftitle,.no-gl .fsub{opacity:1!important}
