@@ -1,4 +1,4 @@
-import{L as qa,m as Xl,i as ql,a as Yl}from"./foot-B_ctUlEK.js";/**
+import{L as qa,m as Xl,i as ql,a as Yl}from"./foot-BB7oeQ_A.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
