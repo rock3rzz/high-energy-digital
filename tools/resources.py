@@ -3,6 +3,7 @@ import json, os
 
 ART='resources/why-msp-websites-sound-the-same/'
 DATE='2026-12-25T02:31:04+10:00'
+MOD='2026-12-25T08:50:46+10:00'
 TITLE='Why MSP websites all sound the same'
 DESC='MSP website examples from 44 of Australia’s top providers, compared word by word. 42 say “solutions”, 1 shows a price. Check your own homepage free.'
 SEOT='MSP Website Examples: 44 Homepages Compared'
@@ -40,7 +41,7 @@ def build(g):
     ld={"@context":"https://schema.org","@graph":[pub,
         {"@type":"Dataset","name":"Words and claims on 44 Australian MSP homepages, December 2026","description":"How many of 44 homepages from Cloudtango's MSP Select Australia 2026 list use 10 common marketing words, show a price, give a response time, claim to be the leader or name an industry in the main headline. Counted on 24 December 2026.","url":f"{SITE}/{ART}","creator":{"@id":f"{SITE}/#studio"},"temporalCoverage":"2026-12-24","spatialCoverage":"Australia","isAccessibleForFree":True,"license":"https://creativecommons.org/licenses/by/4.0/","distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":f"{SITE}/data/msp-homepages-2026.csv"}},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
-        {"@type":"NewsArticle","headline":TITLE,"alternativeHeadline":SEOT,"description":DESC,"image":[f"{SITE}/og-msp-websites.jpg"],"datePublished":DATE,"dateModified":DATE,"author":{"@type":"Person","name":"Rohitkumar","jobTitle":"Director","worksFor":{"@id":f"{SITE}/#studio"}},"publisher":{"@id":f"{SITE}/#studio"},"inLanguage":"en-AU","isAccessibleForFree":True,"mainEntityOfPage":f"{SITE}/{ART}"},
+        {"@type":"NewsArticle","headline":TITLE,"alternativeHeadline":SEOT,"description":DESC,"image":[f"{SITE}/og-msp-websites.jpg"],"datePublished":DATE,"dateModified":MOD,"author":{"@type":"Person","name":"Rohitkumar","jobTitle":"Director","worksFor":{"@id":f"{SITE}/#studio"}},"publisher":{"@id":f"{SITE}/#studio"},"inLanguage":"en-AU","isAccessibleForFree":True,"mainEntityOfPage":f"{SITE}/{ART}"},
         bc([('Home',''),('Resources','resources/'),(TITLE,ART)])]}
     h=head(f'{SEOT} | HED',DESC,ART,ld,TITLE).replace('content="website"',f'content="article"><meta property="article:published_time" content="{DATE}"',1)+header(up)
     h+=f'''<main>
@@ -55,7 +56,7 @@ def build(g):
 <div class="st-art"><canvas role="img" aria-label="44 dots, 1 for each homepage. They light up for the homepages that match each finding in the text."></canvas></div>
 </div>
 <section class="read"><h2>The 10 words everybody uses</h2>
-<div class="col"><p>We picked 10 words and phrases that come up again and again in IT marketing, then counted how many of the 44 homepages used each. The middle homepage in the group uses 5 of them.</p></div>
+<div class="col"><p>We picked 10 words and phrases that come up again and again in IT marketing, then counted how many of the 44 homepages used each. The middle homepage in the group uses 5 of them.</p><p>It’s a similar story overseas. A bigger UK study by Asgard Marketing, also out this month, <a href="https://itbrief.co.uk/story/uk-msp-websites-sound-the-same-asgard-report-finds" rel="noopener">read 1,045 MSP homepages</a> and found most of them making the same few promises.</p></div>
 <figure><div class="rows">{''.join(f'<div class="rw"><b>{w}</b>{row(n)}<i>{n}</i></div>' for w,n in WORDS)}</div>
 <figcaption class="fig-n">Homepages out of 44 that use each word at least once, in any form. Company names that contain “Solutions” were left out of the count. <a href="/data/msp-homepages-2026.csv" download>Download the numbers (CSV)</a></figcaption></figure></section>
 <section class="read" id="check"><h2>Check your own homepage</h2>
