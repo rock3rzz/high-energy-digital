@@ -71,3 +71,4 @@ body.page::before{content:"";position:fixed;inset:0;pointer-events:none;backgrou
 .ck span{font-size:16.5px;line-height:1.55;color:#f6e8f2}
 .ck small{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:rgba(246,232,242,.6)}
 .ck input:checked~span{color:rgba(246,232,242,.55)}
+@media (max-width:620px){.crumbs li:nth-child(3){display:none}}
