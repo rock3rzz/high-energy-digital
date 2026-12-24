@@ -77,11 +77,11 @@ function field(canvas, story) {
 const story = document.querySelector('.st-art canvas');
 if (story) {
   const set = field(story, true), steps = [...document.querySelectorAll('.ms')], mob = matchMedia('(max-width:860px)');
-  const pick = () => { const y = innerHeight * (mob.matches ? 0.78 : 0.55); let s = -1; steps.forEach((el, i) => { if (el.getBoundingClientRect().top < y) s = i - 1; }); set(Math.max(-1, s)); };
+  const pick = () => { const y = innerHeight * (mob.matches ? 0.74 : 0.44); let s = -1; steps.forEach((el) => { if (el.dataset.s && el.getBoundingClientRect().top < y) s = +el.dataset.s; }); set(s); };
   addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
 }
 const lead = document.querySelector('.lead-art canvas');
-if (lead) { const set = field(lead); let s = 0; set(0); if (!still) setInterval(() => { s = (s + 1) % 7; set(s); }, 2600); }
+if (lead) { const set = field(lead); const loopOf = [0, 4, 5, 6]; let s = 0; set(0); if (!still) setInterval(() => { s = (s + 1) % 4; set(loopOf[s]); }, 2600); }
 
 const form = document.querySelector('.ckr form');
 if (form) {

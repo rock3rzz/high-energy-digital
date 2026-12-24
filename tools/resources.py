@@ -6,14 +6,11 @@ DATE='2026-12-24T19:30:00+10:00'
 TITLE='Why MSP websites all sound the same'
 DESC='We counted the words on 44 of Australia’s top MSP homepages. 42 say “solutions” and 1 shows a price. See the data and check your own page.'
 LIST='https://www.cloudtango.net/topMSPs/AU/'
-STEPS=[
- (42,'homepages say “solutions”','It’s on nearly every page we opened, 278 times in all. Each dot is 1 homepage, and a bigger dot used the word more. The biggest used it 20 times.'),
- (32,'talk about trust','“Trusted” is the second most common word on our list. Every buyer wants it, and a buyer can’t check it from a homepage.'),
- (24,'say they’re innovative','Another 23 say proactive. Neither word tells a clinic manager what happens when the server goes down at 4 on a Friday.'),
- (12,'call themselves the leader','Leading, number 1 or the most awarded. All 12 sit on the same top 50 list, so a buyer with 3 tabs open can easily meet 2 of them.'),
- (9,'say how fast they are','This one helps a buyer. 9 homepages put a number on how quickly they answer or fix things, from a few seconds to a few hours.'),
- (1,'shows a price','Austin Technology in Perth says its plans start from $45 per person per month, excluding GST. <a href="https://austintechnology.com.au/" rel="noopener">It’s right there on the homepage</a>.'),
- (0,'main headlines name an industry','A law firm, a dental clinic and a builder would all read the same first line. Plenty of these companies do serve particular industries, and they mention it further down the page.')]
+STEPS=[ # number, data set in src/msp44.json, heading, text
+ (42,0,'homepages say “solutions”','It’s there 278 times in all. Each dot is 1 homepage, and a bigger dot used the word more.'),
+ (9,4,'say how fast they are','Now look for something a buyer can use. 9 homepages put a number on how quickly they answer or fix things.'),
+ (1,5,'shows a price','Austin Technology in Perth says its plans start from $45 per person per month, excluding GST. <a href="https://austintechnology.com.au/" rel="noopener">It’s right there on the homepage</a>.'),
+ (0,6,'main headlines name an industry','A law firm, a dental clinic and a builder would all read the same first line. Plenty of these companies do serve particular industries, and they mention it further down the page.')]
 WORDS=[('solutions',42),('trusted',32),('innovative',24),('proactive',23),('optimise',20),('tailored',19),('seamless',18),('empower',13),('streamline',9),('peace of mind',7)]
 SWAPS=[
  ('The headline','Your trusted IT partner for innovative solutions','IT support for medical clinics across Brisbane, answered by a person in under 2 minutes','It says who it’s for, where they work and what happens when they call. A clinic manager knows in 1 line that she’s in the right place.'),
@@ -43,8 +40,8 @@ def build(g):
 <div class="st-steps">
 <header class="ms first"><h1>{TITLE}</h1>
 <p class="dek">We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p>
-<p class="art-meta"><b>Rohitkumar</b>, Director at High Energy Digital<br><time datetime="{DATE}">24 December 2026</time>, 4 minute read</p></header>
-{''.join(f'<section class="ms"><div class="mn">{n}</div><h2>{t}</h2><p class="tx">{x}</p></section>' for n,t,x in STEPS)}
+<p class="art-meta"><b>Rohitkumar</b>, Director at High Energy Digital<br><time datetime="{DATE}">24 December 2026</time>, 3 minute read</p></header>
+{''.join(f'<section class="ms" data-s="{k}"><div class="mn">{n}</div><h2>{t}</h2><p class="tx">{x}</p></section>' for n,k,t,x in STEPS)}
 </div>
 <div class="st-art"><canvas role="img" aria-label="44 dots, 1 for each homepage. They light up for the homepages that match each finding in the text."></canvas></div>
 </div>
@@ -52,18 +49,18 @@ def build(g):
 <div class="col"><p>We picked 10 words and phrases that come up again and again in IT marketing, then counted how many of the 44 homepages used each. The middle homepage in the group uses 5 of them.</p></div>
 <figure><div class="rows">{''.join(f'<div class="rw"><b>{w}</b>{row(n)}<i>{n}</i></div>' for w,n in WORDS)}</div>
 <figcaption class="fig-n">Homepages out of 44 that use each word at least once, in any form. Company names that contain “Solutions” were left out of the count.</figcaption></figure></section>
+<section class="read" id="check"><h2>Check your own homepage</h2>
+<div class="col"><p>Paste the text from your homepage to see how many of the 10 words you use. It runs in your browser, so nothing you paste is sent to us.</p></div>
+<div class="ckr"><div><form><label for="hp">Your homepage text</label><textarea id="hp" placeholder="Open your homepage, select everything, copy it and paste it here"></textarea><div class="run"><button class="cta" type="submit">Count my words</button><p class="free">Free, with no sign up</p></div></form></div>
+<div class="ck-out" role="status" aria-live="polite"><div class="ck-score">5<small>of 10</small></div><p class="ck-say">That’s the middle homepage in our group. Paste yours to see where you land.</p></div></div></section>
 <section class="read"><h2>Cover the logo and read it again</h2>
 <div class="duo"><div class="col"><p>Open your homepage and put your thumb over the logo. Now picture your closest competitor’s logo there. If the page still makes sense, a buyer with both tabs open has nothing left to choose on.</p>
-<p>It’s easy to see how this happens. You look at 3 competitors before you write your own page, the designer needs a headline by Thursday and the safe words win. They’re usually true as well. You probably are proactive, and so are the 23 companies that already said it.</p>
+<p>It’s easy to see how this happens. You look at 3 competitors before you write your own page, the designer needs a headline by Thursday and the safe words win. They’re usually true as well. You probably are proactive, and so are the 23 companies that already said it. And 12 of the 44 call themselves leading, number 1 or the most awarded.</p>
 <p>The fix is to write down things only you can say.</p></div>
 <div class="mock" aria-hidden="true"><div class="mk-top"><span class="mk-logo"><b class="on">Company A</b><b>Company B</b><b>Company C</b><b>Your company</b></span><span class="mk-nav"><i></i><i></i><i></i></span></div><div class="mk-body"><p>Your trusted partner for innovative IT solutions</p><small>Proactive support, tailored to your business, for complete peace of mind.</small><em>Get in touch</em></div></div></div></section>
 <section class="read"><h2>What to write instead</h2>
 <div class="col"><p>These are made up examples for a small MSP that looks after medical clinics. Swap in your own customers and your own numbers.</p></div>
 <div class="swap">{''.join(f'<div class="sw"><div><h3>{a}, as usually written</h3><p class="sq">{b}</p></div><div><h3>What you could say</h3><p class="sq">{c}</p><p class="sy">{d}</p></div></div>' for a,b,c,d in SWAPS)}</div></section>
-<section class="read" id="check"><h2>Check your own homepage</h2>
-<div class="col"><p>Paste the text from your homepage to see how many of the 10 words you use. It runs in your browser, so nothing you paste is sent to us.</p></div>
-<div class="ckr"><div><form><label for="hp">Your homepage text</label><textarea id="hp" placeholder="Open your homepage, select everything, copy it and paste it here"></textarea><div class="run"><button class="cta" type="submit">Count my words</button><p class="free">Free, with no sign up</p></div></form></div>
-<div class="ck-out" role="status" aria-live="polite"><div class="ck-score">5<small>of 10</small></div><p class="ck-say">That’s the middle homepage in our group. Paste yours to see where you land.</p></div></div></section>
 <section class="read"><h2>How we counted</h2>
 <div class="meth"><p>We started with <a href="{LIST}" rel="noopener">Cloudtango’s MSP Select Australia 2026</a>, a list of 50 managed service providers published in March 2026. A script opened each homepage on 24 December 2026 and saved the text a visitor sees, including menus and footers.</p>
 <p>6 of the 50 are missing. 4 of those sites blocked automated visits and 2 wouldn’t load for us. Every count here is out of the 44 that opened.</p>
@@ -81,7 +78,7 @@ def build(g):
     h=head('Resources for MSPs and Security Firms | High Energy Digital',d,path,ld)+header(up)
     h+=f'''<main>
 {crumbs([("Home",f"{up}index.html"),("Resources",None)])}<div class="hub"><h1>Research and free tools for MSPs</h1>
-<a class="lead" href="why-msp-websites-sound-the-same/index.html"><div class="lead-art"><canvas aria-hidden="true"></canvas></div><div class="lead-tx"><h2>{TITLE}</h2><p>We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p><span>24 December 2026, 4 minute read</span></div></a>
+<a class="lead" href="why-msp-websites-sound-the-same/index.html"><div class="lead-art"><canvas aria-hidden="true"></canvas></div><div class="lead-tx"><h2>{TITLE}</h2><p>We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p><span>24 December 2026, 3 minute read</span></div></a>
 <div class="tools"><a href="why-msp-websites-sound-the-same/index.html#check"><div><h2>Check your homepage for the 10 words</h2><p>Paste your text and see how it compares with the 44.</p></div><canvas class="art" data-art="web" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a>
 <a href="aeo-seo-checklist-2027/index.html"><div><h2>The AEO and SEO checklist for 2027</h2><p>51 steps to rank on Google and get named in AI answers.</p></div><canvas class="art" data-art="search" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a></div></div>
 {cta(up)}</main>
