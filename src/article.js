@@ -1,4 +1,5 @@
 import './article.css';
+import './referrals.js';
 import DATA from './msp44.json';
 
 const N = 44, GA = Math.PI * (3 - Math.sqrt(5));
@@ -74,13 +75,13 @@ function field(canvas, story) {
   return set;
 }
 
-const story = document.querySelector('.st-art canvas');
+const story = document.querySelector('.st:not(.rf) .st-art canvas');
 if (story) {
   const set = field(story, true), steps = [...document.querySelectorAll('.ms')], mob = matchMedia('(max-width:860px)');
   const pick = () => { const y = innerHeight * (mob.matches ? 0.74 : 0.44); let s = -1; steps.forEach((el) => { if (el.dataset.s && el.getBoundingClientRect().top < y) s = +el.dataset.s; }); set(s); };
   addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
 }
-const lead = document.querySelector('.lead-art canvas');
+const lead = document.querySelector('canvas.f44');
 if (lead) { const set = field(lead); const loopOf = [0, 4, 5, 6]; let s = 0; set(0); if (!still) setInterval(() => { s = (s + 1) % 4; set(loopOf[s]); }, 2600); }
 
 const form = document.querySelector('.ckr form');

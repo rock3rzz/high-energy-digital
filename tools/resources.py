@@ -1,5 +1,6 @@
 """Resources hub, the MSP homepage article and the news feed. Called from gen.py."""
 import json, os
+from article2 import ART2, T2, DATE2, DAY2, D2, build2
 
 ART='resources/why-msp-websites-sound-the-same/'
 DATE='2026-12-25T02:31:04+10:00'
@@ -83,14 +84,18 @@ def build(g):
 '''+foot(up)
     write(ART,h)
 
+    build2(g,foot,write,bc,pub)
+
     up='../'; path='resources/'
     d='Research, checklists and free tools for MSPs and cybersecurity firms, from High Energy Digital in Brisbane.'
-    ld={"@context":"https://schema.org","@graph":[pub,{"@type":"CollectionPage","name":"Resources","description":d,"url":f"{SITE}/{path}","hasPart":[{"@type":"NewsArticle","headline":TITLE,"url":f"{SITE}/{ART}"},{"@type":"Article","headline":"The AEO and SEO checklist for 2027","url":f"{SITE}/resources/aeo-seo-checklist-2027/"}]},bc([('Home',''),('Resources',path)])]}
+    ld={"@context":"https://schema.org","@graph":[pub,{"@type":"CollectionPage","name":"Resources","description":d,"url":f"{SITE}/{path}","hasPart":[{"@type":"NewsArticle","headline":T2,"url":f"{SITE}/{ART2}"},{"@type":"NewsArticle","headline":TITLE,"url":f"{SITE}/{ART}"},{"@type":"Article","headline":"The AEO and SEO checklist for 2027","url":f"{SITE}/resources/aeo-seo-checklist-2027/"}]},bc([('Home',''),('Resources',path)])]}
     h=head('Resources for MSPs and Security Firms | High Energy Digital',d,path,ld)+header(up)
     h+=f'''<main>
 {crumbs([("Home",f"{up}index.html"),("Resources",None)])}<div class="hub"><h1>Research and free tools for MSPs</h1>
-<a class="lead" href="why-msp-websites-sound-the-same/index.html"><div class="lead-art"><canvas aria-hidden="true"></canvas></div><div class="lead-tx"><h2>{TITLE}</h2><p>We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p><span>25 December 2026, 3 minute read</span></div></a>
-<div class="tools"><a href="why-msp-websites-sound-the-same/index.html#check"><div><h2>Check your homepage for the 10 words</h2><p>Paste your text and see how it compares with the 44.</p></div><canvas class="art" data-art="web" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a>
+<a class="lead" href="how-to-get-msp-clients/index.html"><div class="lead-art"><canvas aria-hidden="true"></canvas></div><div class="lead-tx"><h2>{T2}</h2><p>See where referrals are taking you over the next 3 years, then start on the 6 things that fill the gap.</p><span>{DAY2}, 4 minute read</span></div></a>
+<div class="tools"><a href="why-msp-websites-sound-the-same/index.html"><div><h2>{TITLE}</h2><p>We counted the words on 44 of Australia’s top MSP homepages.</p></div><canvas class="f44" aria-hidden="true"></canvas></a>
+<a href="why-msp-websites-sound-the-same/index.html#check"><div><h2>Check your homepage for the 10 words</h2><p>Paste your text and see how it compares with the 44.</p></div><canvas class="art" data-art="web" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a>
+<a href="how-to-get-msp-clients/index.html#email"><div><h2>The referral email to copy</h2><p>Ask a happy client for an introduction without it feeling awkward.</p></div><canvas class="art" data-art="email" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a>
 <a href="aeo-seo-checklist-2027/index.html"><div><h2>The AEO and SEO checklist for 2027</h2><p>51 steps to rank on Google and get named in AI answers.</p></div><canvas class="art" data-art="search" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a></div></div>
 {cta(up)}</main>
 '''+foot(up)
@@ -100,12 +105,14 @@ def build(g):
     open(f'{ROOT}/public/data/msp-homepages-2026.csv','w').write('measure,homepages,out_of\n'+''.join(f'uses the word {w},{n},44\n' for w,n in WORDS)+'calls itself leading or number 1 or most awarded,12,44\ngives a number for response or fix time,9,44\nshows a price,1,44\nnames an industry in the main headline,0,44\n')
     open(f'{ROOT}/public/feed.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>High Energy Digital</title><link>{SITE}/resources/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/><description>{d}</description><language>en-AU</language>
+<item><title>{T2}</title><link>{SITE}/{ART2}</link><guid>{SITE}/{ART2}</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +1000</pubDate><description>{D2}</description></item>
 <item><title>{TITLE}</title><link>{SITE}/{ART}</link><guid>{SITE}/{ART}</guid><pubDate>Fri, 25 Dec 2026 02:31:04 +1000</pubDate><description>{DESC}</description></item>
 </channel></rss>
 ''')
     open(f'{ROOT}/public/news-sitemap.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url><loc>{SITE}/{ART}</loc><news:news><news:publication><news:name>High Energy Digital</news:name><news:language>en</news:language></news:publication><news:publication_date>{DATE}</news:publication_date><news:title>{TITLE}</news:title></news:news></url>
+  <url><loc>{SITE}/{ART2}</loc><news:news><news:publication><news:name>High Energy Digital</news:name><news:language>en</news:language></news:publication><news:publication_date>{DATE2}</news:publication_date><news:title>{T2}</news:title></news:news></url>
 </urlset>
 ''')
     return ART

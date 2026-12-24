@@ -9,7 +9,7 @@ E=html.escape
 CK_SLUG='aeo-seo-checklist-2027'
 ALLNAV=[(f"services/{s['slug']}/", s['nav']) for s in SERVICES]+[(f"resources/{CK_SLUG}/","The AEO and SEO checklist for 2027")]
 
-OG={'services/cybersecurity-marketing/': ('og-cybersecurity', 'Marketing for cybersecurity companies'), 'services/msp-marketing/': ('og-msp', 'Marketing for Australian MSPs'), 'services/web-design-gold-coast/': ('og-web-design', 'Websites built to rank and sell'), 'services/seo-aeo-geo/': ('og-seo', 'Get found on Google and in AI answers'), 'resources/': ('og-resources', 'Research and free tools for MSPs'), 'resources/why-msp-websites-sound-the-same/': ('og-msp-websites', 'Why MSP websites all sound the same. 42 of 44 say solutions and 1 shows a price'), 'resources/aeo-seo-checklist-2027/': ('og-checklist', 'AEO and SEO checklist for 2027')}
+OG={'services/cybersecurity-marketing/': ('og-cybersecurity', 'Marketing for cybersecurity companies'), 'services/msp-marketing/': ('og-msp', 'Marketing for Australian MSPs'), 'services/web-design-gold-coast/': ('og-web-design', 'Websites built to rank and sell'), 'services/seo-aeo-geo/': ('og-seo', 'Get found on Google and in AI answers'), 'resources/': ('og-resources', 'Research and free tools for MSPs'), 'resources/how-to-get-msp-clients/': ('og-msp-clients', 'How to get MSP clients when referrals slow down'), 'resources/why-msp-websites-sound-the-same/': ('og-msp-websites', 'Why MSP websites all sound the same. 42 of 44 say solutions and 1 shows a price'), 'resources/aeo-seo-checklist-2027/': ('og-checklist', 'AEO and SEO checklist for 2027')}
 
 def head(title,desc,path,ld,ogtitle=None):
     url=f"{SITE}/{path}"
