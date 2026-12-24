@@ -2,7 +2,7 @@
 import json, os
 
 ART='resources/why-msp-websites-sound-the-same/'
-DATE='2026-12-24T19:30:00+10:00'
+DATE='2026-12-25T02:31:04+10:00'
 TITLE='Why MSP websites all sound the same'
 DESC='We counted the words on 44 of Australia’s top MSP homepages. 42 say “solutions” and 1 shows a price. See the data and check your own page.'
 LIST='https://www.cloudtango.net/topMSPs/AU/'
@@ -40,7 +40,7 @@ def build(g):
 <div class="st-steps">
 <header class="ms first"><h1>{TITLE}</h1>
 <p class="dek">We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p>
-<p class="art-meta"><b>Rohitkumar</b>, Director at High Energy Digital<br><time datetime="{DATE}">24 December 2026</time>, 3 minute read</p></header>
+<p class="art-meta"><b>Rohitkumar</b>, Director at High Energy Digital<br><time datetime="{DATE}">25 December 2026</time>, 3 minute read</p></header>
 {''.join(f'<section class="ms" data-s="{k}"><div class="mn">{n}</div><h2>{t}</h2><p class="tx">{x}</p></section>' for n,k,t,x in STEPS)}
 </div>
 <div class="st-art"><canvas role="img" aria-label="44 dots, 1 for each homepage. They light up for the homepages that match each finding in the text."></canvas></div>
@@ -78,7 +78,7 @@ def build(g):
     h=head('Resources for MSPs and Security Firms | High Energy Digital',d,path,ld)+header(up)
     h+=f'''<main>
 {crumbs([("Home",f"{up}index.html"),("Resources",None)])}<div class="hub"><h1>Research and free tools for MSPs</h1>
-<a class="lead" href="why-msp-websites-sound-the-same/index.html"><div class="lead-art"><canvas aria-hidden="true"></canvas></div><div class="lead-tx"><h2>{TITLE}</h2><p>We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p><span>24 December 2026, 3 minute read</span></div></a>
+<a class="lead" href="why-msp-websites-sound-the-same/index.html"><div class="lead-art"><canvas aria-hidden="true"></canvas></div><div class="lead-tx"><h2>{TITLE}</h2><p>We counted the words on 44 of Australia’s top MSP homepages. The same one turned up on 42 of them. A price turned up on 1.</p><span>25 December 2026, 3 minute read</span></div></a>
 <div class="tools"><a href="why-msp-websites-sound-the-same/index.html#check"><div><h2>Check your homepage for the 10 words</h2><p>Paste your text and see how it compares with the 44.</p></div><canvas class="art" data-art="web" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a>
 <a href="aeo-seo-checklist-2027/index.html"><div><h2>The AEO and SEO checklist for 2027</h2><p>51 steps to rank on Google and get named in AI answers.</p></div><canvas class="art" data-art="search" data-pal="mag" data-grid="40" aria-hidden="true"></canvas></a></div></div>
 {cta(up)}</main>
@@ -87,7 +87,12 @@ def build(g):
 
     open(f'{ROOT}/public/feed.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>High Energy Digital</title><link>{SITE}/resources/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/><description>{d}</description><language>en-AU</language>
-<item><title>{TITLE}</title><link>{SITE}/{ART}</link><guid>{SITE}/{ART}</guid><pubDate>Thu, 24 Dec 2026 19:30:00 +1000</pubDate><description>{DESC}</description></item>
+<item><title>{TITLE}</title><link>{SITE}/{ART}</link><guid>{SITE}/{ART}</guid><pubDate>Fri, 25 Dec 2026 02:31:04 +1000</pubDate><description>{DESC}</description></item>
 </channel></rss>
+''')
+    open(f'{ROOT}/public/news-sitemap.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url><loc>{SITE}/{ART}</loc><news:news><news:publication><news:name>High Energy Digital</news:name><news:language>en</news:language></news:publication><news:publication_date>{DATE}</news:publication_date><news:title>{TITLE}</news:title></news:news></url>
+</urlset>
 ''')
     return ART
