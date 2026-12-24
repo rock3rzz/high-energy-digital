@@ -72,3 +72,5 @@ body.page::before{content:"";position:fixed;inset:0;pointer-events:none;backgrou
 .ck small{display:block;margin-top:4px;font-size:14px;line-height:1.55;color:rgba(246,232,242,.6)}
 .ck input:checked~span{color:rgba(246,232,242,.55)}
 @media (max-width:620px){.crumbs li:nth-child(3){display:none}}
+.study{margin-top:40px;font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:58ch;color:rgba(246,232,242,.8)}
+.study a{color:#ffd6f3;text-underline-offset:4px}

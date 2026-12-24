@@ -72,6 +72,8 @@ def cta(up):
 def org():
     return {"@type":"ProfessionalService","@id":f"{SITE}/#studio","name":"High Energy Digital","url":f"{SITE}/"}
 
+STUDY='<p class="study">We compared 44 of Australia’s top MSP homepages. 42 say “solutions” and 1 shows a price. <a href="{up}resources/why-msp-websites-sound-the-same/index.html">See why MSP websites all sound the same</a></p>'
+
 def service_page(s):
     up='../../'; path=f"services/{s['slug']}/"
     ld={"@context":"https://schema.org","@graph":[org(),
@@ -84,7 +86,7 @@ def service_page(s):
   <div class="acts"><a class="cta" href="{up}index.html#contact">Start a project</a><a class="sec" href="{up}index.html#clients">See selected clients</a></div></div>
   <canvas class="art" data-art="{s['art']}" data-pal="mag" data-grid="52" aria-hidden="true"></canvas>
 </section>
-<section class="b-sec" aria-labelledby="pains-h"><h2 id="pains-h">{E(s['pains_h'])}</h2><ul class="pains">{''.join(f'<li>{E(p)}</li>' for p in s['pains'])}</ul></section>
+<section class="b-sec" aria-labelledby="pains-h"><h2 id="pains-h">{E(s['pains_h'])}</h2><ul class="pains">{''.join(f'<li>{E(p)}</li>' for p in s['pains'])}</ul>{STUDY.format(up=up) if s['slug'] in ('msp-marketing','web-design-gold-coast') else ''}</section>
 <section class="b-sec" aria-labelledby="do-h"><h2 id="do-h">{E(s['do_h'])}</h2><div class="deliver">{''.join(f'<div data-hover><canvas class="art" data-art="{a}" data-pal="mag" data-grid="40" aria-hidden="true"></canvas><h3>{E(t)}</h3><p>{E(d)}</p></div>' for a,t,d in s['do'])}</div></section>
 '''
     if s['work']:

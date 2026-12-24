@@ -4,7 +4,8 @@ import json, os
 ART='resources/why-msp-websites-sound-the-same/'
 DATE='2026-12-25T02:31:04+10:00'
 TITLE='Why MSP websites all sound the same'
-DESC='We counted the words on 44 of Australia’s top MSP homepages. 42 say “solutions” and 1 shows a price. See the data and check your own page.'
+DESC='MSP website examples from 44 of Australia’s top providers, compared word by word. 42 say “solutions”, 1 shows a price. Check your own homepage free.'
+SEOT='MSP Website Examples: 44 Homepages Compared'
 LIST='https://www.cloudtango.net/topMSPs/AU/'
 STEPS=[ # number, data set in src/msp44.json, heading, text
  (42,0,'homepages say “solutions”','It’s there 278 times in all. Each dot is 1 homepage, and a bigger dot used the word more.'),
@@ -17,6 +18,12 @@ SWAPS=[
  ('The proof','We are committed to delivering exceptional service','Last month we closed 412 tickets, and 9 out of 10 were fixed the same day','Your ticketing system already has these numbers. Update them every month and nobody else can copy the sentence.'),
  ('The price','Contact us today for a tailored quote','Most clinics with 20 staff pay between $2,200 and $2,900 a month','A range is enough. It saves you the calls that were never going to fit and it gives everybody else a reason to ring.'),
  ('The switch','Seamless onboarding and peace of mind','Week 1, we get your passwords and documents from your old provider. By week 4, your team has 1 number to call','Changing IT companies is the part people dread, so walk them through it before they ask.')]
+
+FAQ=[
+ ('What makes a good MSP website?','It tells a buyer who you look after, where you work, how fast you answer and roughly what it costs, all before they scroll. In our count of 44 Australian MSP homepages, 9 gave a response time and 1 gave a price.'),
+ ('Should an MSP show prices on its website?','A range is enough for most companies. 43 of the 44 homepages we checked had no price, so even a rough figure makes yours easier to choose. If every job is quoted, say what a typical client your size pays.'),
+ ('What should an MSP put in its homepage headline?','Name the customer, the place and what they get, such as IT support for medical clinics in Brisbane. None of the 44 main headlines we checked named an industry.'),
+ ('Can I use these numbers?','Yes. Quote or republish them with a link to this page. The counts are in the CSV file above.')]
 
 def row(n):
     return '<svg viewBox="0 0 440 10" aria-hidden="true">'+''.join('<circle cx="%d" cy="5" r="%s"%s/>' % (5+i*10, 3.7 if i<n else 2.4, ' class="l"' if i<n else '') for i in range(44))+'</svg>'
@@ -31,9 +38,11 @@ def build(g):
     up='../../'
     pub={**org(),"@type":"Organization","logo":{"@type":"ImageObject","url":f"{SITE}/icon-512.png","width":512,"height":512}}
     ld={"@context":"https://schema.org","@graph":[pub,
-        {"@type":"NewsArticle","headline":TITLE,"description":DESC,"image":[f"{SITE}/og-msp-websites.jpg"],"datePublished":DATE,"dateModified":DATE,"author":{"@type":"Person","name":"Rohitkumar","jobTitle":"Director","worksFor":{"@id":f"{SITE}/#studio"}},"publisher":{"@id":f"{SITE}/#studio"},"inLanguage":"en-AU","isAccessibleForFree":True,"mainEntityOfPage":f"{SITE}/{ART}"},
+        {"@type":"Dataset","name":"Words and claims on 44 Australian MSP homepages, December 2026","description":"How many of 44 homepages from Cloudtango's MSP Select Australia 2026 list use 10 common marketing words, show a price, give a response time, claim to be the leader or name an industry in the main headline. Counted on 24 December 2026.","url":f"{SITE}/{ART}","creator":{"@id":f"{SITE}/#studio"},"temporalCoverage":"2026-12-24","spatialCoverage":"Australia","isAccessibleForFree":True,"license":"https://creativecommons.org/licenses/by/4.0/","distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":f"{SITE}/data/msp-homepages-2026.csv"}},
+        {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]},
+        {"@type":"NewsArticle","headline":TITLE,"alternativeHeadline":SEOT,"description":DESC,"image":[f"{SITE}/og-msp-websites.jpg"],"datePublished":DATE,"dateModified":DATE,"author":{"@type":"Person","name":"Rohitkumar","jobTitle":"Director","worksFor":{"@id":f"{SITE}/#studio"}},"publisher":{"@id":f"{SITE}/#studio"},"inLanguage":"en-AU","isAccessibleForFree":True,"mainEntityOfPage":f"{SITE}/{ART}"},
         bc([('Home',''),('Resources','resources/'),(TITLE,ART)])]}
-    h=head(f'{TITLE} | High Energy Digital',DESC,ART,ld,TITLE).replace('content="website"',f'content="article"><meta property="article:published_time" content="{DATE}"',1)+header(up)
+    h=head(f'{SEOT} | HED',DESC,ART,ld,TITLE).replace('content="website"',f'content="article"><meta property="article:published_time" content="{DATE}"',1)+header(up)
     h+=f'''<main>
 {crumbs([("Home",f"{up}index.html"),("Resources",f"{up}resources/index.html"),(TITLE,None)])}<article>
 <div class="st">
@@ -48,7 +57,7 @@ def build(g):
 <section class="read"><h2>The 10 words everybody uses</h2>
 <div class="col"><p>We picked 10 words and phrases that come up again and again in IT marketing, then counted how many of the 44 homepages used each. The middle homepage in the group uses 5 of them.</p></div>
 <figure><div class="rows">{''.join(f'<div class="rw"><b>{w}</b>{row(n)}<i>{n}</i></div>' for w,n in WORDS)}</div>
-<figcaption class="fig-n">Homepages out of 44 that use each word at least once, in any form. Company names that contain “Solutions” were left out of the count.</figcaption></figure></section>
+<figcaption class="fig-n">Homepages out of 44 that use each word at least once, in any form. Company names that contain “Solutions” were left out of the count. <a href="/data/msp-homepages-2026.csv" download>Download the numbers (CSV)</a></figcaption></figure></section>
 <section class="read" id="check"><h2>Check your own homepage</h2>
 <div class="col"><p>Paste the text from your homepage to see how many of the 10 words you use. It runs in your browser, so nothing you paste is sent to us.</p></div>
 <div class="ckr"><div><form><label for="hp">Your homepage text</label><textarea id="hp" placeholder="Open your homepage, select everything, copy it and paste it here"></textarea><div class="run"><button class="cta" type="submit">Count my words</button><p class="free">Free, with no sign up</p></div></form></div>
@@ -66,6 +75,7 @@ def build(g):
 <p>6 of the 50 are missing. 4 of those sites blocked automated visits and 2 wouldn’t load for us. Every count here is out of the 44 that opened.</p>
 <p>Word counts cover the whole page, so a word inside a customer quote counts too. For price, speed, leadership claims and headlines, we checked each match in its context. Text inside images and on other pages wasn’t counted.</p>
 <p>High Energy Digital builds websites for MSPs, so we have an interest in this. We don’t list prices on our own site either. Spotted a mistake? Email <a href="mailto:clientservices@highenergydigital.com">clientservices@highenergydigital.com</a> and we’ll correct it here.</p></div></section>
+<section class="read"><h2>Questions MSPs ask</h2><div class="faq">{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in FAQ)}</div></section>
 </article>
 <section class="b-sec" aria-labelledby="rel-h"><h2 id="rel-h">Keep going</h2><div class="related"><a href="{up}services/msp-marketing/index.html"><b>MSP marketing</b><span>Websites, LinkedIn content and local search for managed service providers.</span></a><a href="{up}services/cybersecurity-marketing/index.html"><b>Cybersecurity marketing</b><span>Content, video, websites and search for security companies.</span></a><a href="{up}resources/aeo-seo-checklist-2027/index.html"><b>The AEO and SEO checklist for 2027</b><span>51 practical steps to rank on Google and get named in AI answers.</span></a><a href="{up}services/web-design-gold-coast/index.html"><b>Web design</b><span>Websites and redesigns for MSPs, security firms and technology companies.</span></a></div></section>
 </main>
@@ -85,6 +95,8 @@ def build(g):
 '''+foot(up)
     write(path,h)
 
+    os.makedirs(f'{ROOT}/public/data',exist_ok=True)
+    open(f'{ROOT}/public/data/msp-homepages-2026.csv','w').write('measure,homepages,out_of\n'+''.join(f'uses the word {w},{n},44\n' for w,n in WORDS)+'calls itself leading or number 1 or most awarded,12,44\ngives a number for response or fix time,9,44\nshows a price,1,44\nnames an industry in the main headline,0,44\n')
     open(f'{ROOT}/public/feed.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>High Energy Digital</title><link>{SITE}/resources/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/><description>{d}</description><language>en-AU</language>
 <item><title>{TITLE}</title><link>{SITE}/{ART}</link><guid>{SITE}/{ART}</guid><pubDate>Fri, 25 Dec 2026 02:31:04 +1000</pubDate><description>{DESC}</description></item>
