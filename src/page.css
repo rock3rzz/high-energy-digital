@@ -1,4 +1,5 @@
-html:has(body.page),body.page{height:auto;overflow:visible auto;touch-action:auto;user-select:text;-webkit-user-select:text;overscroll-behavior:auto}
+html:has(body.page){height:auto;overflow:visible auto}
+body.page{height:auto;overflow:visible;overflow-x:clip;touch-action:auto;user-select:text;-webkit-user-select:text;overscroll-behavior:auto}
 body.page{background:var(--night) radial-gradient(circle at 1px 1px,rgba(215,61,191,.16) 1px,transparent 1.4px) 0 0/22px 22px fixed;min-height:100vh}
 body.page::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 70% 0%,rgba(215,61,191,.16),transparent 70%),radial-gradient(ellipse 60% 40% at 10% 100%,rgba(120,30,110,.18),transparent 70%);z-index:0}
 .page .hud{position:sticky;top:0;background:linear-gradient(rgba(10,3,8,.88),rgba(10,3,8,.55) 70%,rgba(10,3,8,0));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:20}

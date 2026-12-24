@@ -27,3 +27,5 @@ We work inside the security and IT world every day, so MSPs and cybersecurity fi
 - [Web design Gold Coast](https://highenergydigital.com/services/web-design-gold-coast/): website design and redesigns built to rank and to be cited in AI answers.
 - [SEO, AEO and GEO](https://highenergydigital.com/services/seo-aeo-geo/): search and AI answer visibility for Australian businesses.
 - [The AEO and SEO checklist for 2027](https://highenergydigital.com/resources/aeo-seo-checklist-2027/): 51 practical steps, grouped by stage.
+- [Resources](https://highenergydigital.com/resources/): research and free tools for MSPs.
+- [Why MSP websites all sound the same](https://highenergydigital.com/resources/why-msp-websites-sound-the-same/): word counts from 44 Australian MSP homepages on 24 December 2026. 42 say solutions, 9 say how fast they respond, 1 shows a price and no main headline names an industry. Includes a free homepage checker.
