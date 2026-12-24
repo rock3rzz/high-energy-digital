@@ -31,11 +31,11 @@ function layout(state, prev) {
     out[d] = { x: Math.cos(a) * rad, y: Math.sin(a) * rad, r, l: 1 };
   });
   off.sort((a, b) => Math.atan2(prev[a].y, prev[a].x) - Math.atan2(prev[b].y, prev[b].x));
-  off.forEach((d, i) => { const a = -Math.PI + ((i + 0.5) / off.length) * Math.PI * 2; out[d] = { x: Math.cos(a) * 0.445, y: Math.sin(a) * 0.445, r: 0.013, l: 0 }; });
+  off.forEach((d, i) => { const a = -Math.PI + ((i + 0.5) / off.length) * Math.PI * 2; out[d] = { x: Math.cos(a) * 0.451, y: Math.sin(a) * 0.451, r: 0.013, l: 0 }; });
   return out;
 }
 
-function field(canvas) {
+function field(canvas, story) {
   const x = canvas.getContext('2d');
   let state = -1, tgt = layout(-1), vis = true, last = performance.now(), sw = 0;
   const dots = tgt.map((t) => ({ ...t }));
@@ -44,7 +44,7 @@ function field(canvas) {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
     x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-    const S = Math.min(w, h), cx = w / 2, cy = h / 2, t = still ? 0 : now / 1000;
+    const wide = story && innerWidth > 860, S = wide ? Math.min(w - 80, h - 24) / 0.928 : Math.min(w, h), cx = wide ? w - 40 - S * 0.464 : w / 2, cy = h / 2, t = still ? 0 : now / 1000;
     const spin = state < 0 ? t * 0.05 : 0, cs = Math.cos(spin), sn = Math.sin(spin);
     x.globalCompositeOperation = 'lighter';
     dots.forEach((d, i) => {
@@ -76,7 +76,7 @@ function field(canvas) {
 
 const story = document.querySelector('.st-art canvas');
 if (story) {
-  const set = field(story), steps = [...document.querySelectorAll('.ms')], mob = matchMedia('(max-width:860px)');
+  const set = field(story, true), steps = [...document.querySelectorAll('.ms')], mob = matchMedia('(max-width:860px)');
   const pick = () => { const y = innerHeight * (mob.matches ? 0.78 : 0.55); let s = -1; steps.forEach((el, i) => { if (el.getBoundingClientRect().top < y) s = i - 1; }); set(Math.max(-1, s)); };
   addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
 }

@@ -2,10 +2,10 @@
 .art-meta b{font-weight:560;color:var(--ink)}
 .st{max-width:1240px;margin:0 auto;padding:0 clamp(22px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(28px,5vw,80px)}
 .st-steps{grid-column:1;grid-row:1}
-.st-art{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
-.st-art canvas{display:block;width:100%;height:min(100%,680px)}
-.ms{min-height:96vh;display:flex;flex-direction:column;justify-content:center}
-.ms.first{min-height:calc(100vh - 120px)}
+.st-art{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;margin-top:-117px;padding-top:72px;display:flex;align-items:center}
+.st-art canvas{display:block;flex:none;width:calc(100% + 80px);height:min(100%,760px);margin:0 -40px}
+.ms{min-height:100vh;min-height:100svh;padding-top:72px;display:flex;flex-direction:column;justify-content:center}
+.ms.first{padding-top:0;min-height:calc(100vh - 117px);min-height:calc(100svh - 117px);padding-bottom:45px}
 .ms h1{font-size:clamp(46px,6.1vw,98px);line-height:.98;letter-spacing:-.048em;font-weight:500;text-wrap:balance}
 .ms .dek{margin-top:28px;font-size:clamp(18px,1.55vw,23px);line-height:1.5;color:rgba(246,232,242,.8);max-width:34ch}
 .ms .mn{font-size:clamp(120px,17vw,268px);line-height:.8;letter-spacing:-.07em;font-weight:300;margin-left:-.04em;font-variant-numeric:lining-nums}
@@ -87,10 +87,11 @@
 @media (max-width:860px){
 .duo{grid-template-columns:minmax(0,1fr)}
 .st{grid-template-columns:minmax(0,1fr)}
-.st-art{grid-column:1;grid-row:1;height:42svh;top:0;z-index:3;padding-top:64px;margin:0 calc(-1*clamp(22px,5vw,64px));background:linear-gradient(#0a0308 88%,rgba(10,3,8,0))}
+.st-art{grid-column:1;grid-row:1;height:42svh;top:0;z-index:3;padding-top:64px;display:block;margin:0 calc(-1*clamp(22px,5vw,64px));background:linear-gradient(#0a0308 88%,rgba(10,3,8,0))}
 .st-steps{grid-row:2}
 .ms{min-height:66svh;justify-content:flex-start;padding-top:8svh}
-.ms.first{min-height:58svh;padding-top:22px}
+.st-art canvas{width:100%;height:100%;margin:0}
+.ms.first{padding-top:0;min-height:58svh;padding:22px 0 0}
 .ms .mn{font-size:clamp(110px,32vw,170px)}
 .sw,.ckr,.meth,.lead,.tools{grid-template-columns:minmax(0,1fr)}
 .rw{grid-template-columns:1fr auto;gap:9px 12px}.rw svg{grid-column:1/-1;grid-row:2}
