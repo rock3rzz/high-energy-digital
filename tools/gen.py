@@ -9,8 +9,11 @@ E=html.escape
 CK_SLUG='aeo-seo-checklist-2027'
 ALLNAV=[(f"services/{s['slug']}/", s['nav']) for s in SERVICES]+[(f"resources/{CK_SLUG}/","The AEO and SEO checklist for 2027")]
 
+OG={'services/cybersecurity-marketing/': ('og-cybersecurity', 'Marketing for cybersecurity companies'), 'services/msp-marketing/': ('og-msp', 'Marketing for Australian MSPs'), 'services/web-design-gold-coast/': ('og-web-design', 'Websites built to rank and sell'), 'services/seo-aeo-geo/': ('og-seo', 'Get found on Google and in AI answers'), 'resources/aeo-seo-checklist-2027/': ('og-checklist', 'AEO and SEO checklist for 2027')}
+
 def head(title,desc,path,ld,ogtitle=None):
     url=f"{SITE}/{path}"
+    ogimg,ogalt=OG[path]
     return f'''<!doctype html>
 <html lang="en-AU">
 <head>
@@ -23,8 +26,8 @@ def head(title,desc,path,ld,ogtitle=None):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="High Energy Digital"><meta property="og:locale" content="en_AU">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{E(ogtitle or title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="High Energy Digital. High energy. Zero noise."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.jpg">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:image" content="{SITE}/{ogimg}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="High Energy Digital. {ogalt}."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/{ogimg}.jpg">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0a0308">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>

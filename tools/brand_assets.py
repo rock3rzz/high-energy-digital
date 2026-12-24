@@ -268,4 +268,5 @@ if __name__ == '__main__':
         og_finish(sys.argv[2])
     else:
         og_layer()
-        icons()
+        import favicon
+        favicon.icons()
