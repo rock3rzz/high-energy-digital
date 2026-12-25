@@ -79,7 +79,7 @@ def build(g):
 <p>High Energy Digital builds websites for MSPs, so we have an interest in this. We don’t list prices on our own site either. Spotted a mistake? Email <a href="mailto:clientservices@highenergydigital.com">clientservices@highenergydigital.com</a> and we’ll correct it here.</p></div></section>
 <section class="read"><h2>Questions MSPs ask</h2><div class="faq">{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in FAQ)}</div></section>
 </article>
-<section class="b-sec" aria-labelledby="rel-h"><h2 id="rel-h">Keep going</h2><div class="related"><a href="{up}services/msp-marketing/index.html"><b>MSP marketing</b><span>Websites, LinkedIn content and local search for managed service providers.</span></a><a href="{up}services/cybersecurity-marketing/index.html"><b>Cybersecurity marketing</b><span>Content, video, websites and search for security companies.</span></a><a href="{up}resources/aeo-seo-checklist-2027/index.html"><b>The AEO and SEO checklist for 2027</b><span>51 practical steps to rank on Google and get named in AI answers.</span></a><a href="{up}services/web-design-gold-coast/index.html"><b>Web design</b><span>Websites and redesigns for MSPs, security firms and technology companies.</span></a></div></section>
+<section class="b-sec" aria-labelledby="rel-h"><h2 id="rel-h">Keep going</h2><div class="related"><a href="{up}resources/how-to-get-msp-clients/index.html"><b>How to get MSP clients when referrals slow down</b><span>A free calculator for your next 3 years and 6 ways to fill the gap.</span></a><a href="{up}services/msp-marketing/index.html"><b>MSP marketing</b><span>Websites, LinkedIn content and local search for managed service providers.</span></a><a href="{up}services/cybersecurity-marketing/index.html"><b>Cybersecurity marketing</b><span>Content, video, websites and search for security companies.</span></a><a href="{up}resources/aeo-seo-checklist-2027/index.html"><b>The AEO and SEO checklist for 2027</b><span>51 practical steps to rank on Google and get named in AI answers.</span></a></div></section>
 </main>
 '''+foot(up)
     write(ART,h)
@@ -105,7 +105,7 @@ def build(g):
     open(f'{ROOT}/public/data/msp-homepages-2026.csv','w').write('measure,homepages,out_of\n'+''.join(f'uses the word {w},{n},44\n' for w,n in WORDS)+'calls itself leading or number 1 or most awarded,12,44\ngives a number for response or fix time,9,44\nshows a price,1,44\nnames an industry in the main headline,0,44\n')
     open(f'{ROOT}/public/feed.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>High Energy Digital</title><link>{SITE}/resources/</link><atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/><description>{d}</description><language>en-AU</language>
-<item><title>{T2}</title><link>{SITE}/{ART2}</link><guid>{SITE}/{ART2}</guid><pubDate>Fri, 25 Dec 2026 09:00:00 +1000</pubDate><description>{D2}</description></item>
+<item><title>{T2}</title><link>{SITE}/{ART2}</link><guid>{SITE}/{ART2}</guid><pubDate>Fri, 25 Dec 2026 14:21:14 +1000</pubDate><description>{D2}</description></item>
 <item><title>{TITLE}</title><link>{SITE}/{ART}</link><guid>{SITE}/{ART}</guid><pubDate>Fri, 25 Dec 2026 02:31:04 +1000</pubDate><description>{DESC}</description></item>
 </channel></rss>
 ''')

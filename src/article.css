@@ -104,6 +104,8 @@
 .say{margin-top:30px;font-size:clamp(20px,1.7vw,25px);line-height:1.4;letter-spacing:-.012em;max-width:520px;min-height:2.8em;color:rgba(246,232,242,.8)}
 .say b{font-weight:560;color:#ffd6f3}
 .key{margin-top:14px;font-size:15.5px;color:rgba(246,232,242,.64)}
+.shr{align-self:flex-start;margin-top:22px;padding:13px 20px;border:1px solid rgba(246,232,242,.34);border-radius:3px;background:none;color:var(--ink);font:560 16px "Archivo",sans-serif;cursor:pointer}
+.shr:hover{background:rgba(246,232,242,.1)}.shr:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .duo.top{align-items:start}
 .wf{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .wf svg{display:block;width:100%;height:auto}
@@ -123,7 +125,10 @@
 .ml-body p{font-size:17.5px;line-height:1.55}.ml-body p+p{margin-top:15px}
 .cp{margin-top:26px;border:0;border-radius:3px;padding:15px 24px;background:#1a0714;color:#f6e8f2;font:600 16px "Archivo",sans-serif;cursor:pointer}
 .cp:hover{background:#3a0d2c}.cp:focus-visible{outline:2px solid #b3209b;outline-offset:3px}
+#calc{scroll-margin-top:72px}
+#check,#email{scroll-margin-top:20px}
 @media (max-width:860px){
+#calc{scroll-margin-top:43svh}
 .duo{grid-template-columns:minmax(0,1fr)}
 .st{grid-template-columns:minmax(0,1fr)}
 .st-art{grid-column:1;grid-row:1;height:43svh;top:0;z-index:3;padding:84px 0 10px;display:block;margin:0 calc(-1*clamp(22px,5vw,64px));background:linear-gradient(#0a0308 88%,rgba(10,3,8,0))}

@@ -1,10 +1,10 @@
 """How to get MSP clients when referrals slow down. Called from resources.py."""
 ART2='resources/how-to-get-msp-clients/'
-DATE2='2026-12-25T09:00:00+10:00'
+DATE2='2026-12-25T14:21:14+10:00'
 DAY2='25 December 2026'
 T2='How to get MSP clients when referrals slow down'
-SEO2='How MSPs Get Clients When Referrals Slow Down'
-D2='How do MSPs get clients once referrals dry up? Use the free calculator to see your next 3 years, then work through 6 ways to fill the gap.'
+SEO2='How to Get MSP Clients: Free Referral Calculator'
+D2='How to get MSP clients when referrals dry up. See your next 3 years in a free calculator, then use 6 MSP lead generation steps and an email to copy.'
 SURVEY='https://mspsuccess.com/2025/12/inside-the-client-acquisition-playbook-msps-share-their-secrets'
 CH=[('Referrals',43),('Cold outreach',18),('Search and website',16),('Social media',2)]
 WAYS=[
@@ -19,6 +19,9 @@ FAQ2=[
  ('How do MSPs get clients?','Mostly through referrals. In a December 2025 MSP Success reader survey, 43% named referrals, 18% cold outreach, 16% search and their website and 2% social media.'),
  ('How long does it take an MSP to win a client?','70% of the MSPs in the same survey said 3 to 6 months from lead to paying client. Start looking before you need the work.'),
  ('How many new clients does an MSP win in a year?','60% of those surveyed won 5 or fewer in 12 months, and another 26% won 6 to 10.'),
+ ('What is MSP lead generation?','It’s everything you do to find businesses that need IT support and start a conversation with them. Referrals, local search, partners, LinkedIn and calls all count.'),
+ ('How do I ask a client for a referral by email?','Write to 1 client soon after you’ve helped them, say what kind of business you’re looking for and ask for an introduction by email. There’s a message to copy above.'),
+ ('Should an MSP have a referral program?','Start by asking, since it costs nothing. If you add a reward later, keep it simple, tell every client about it and check whether their industry has rules on accepting gifts.'),
  ('What should I do first if referrals have stopped?','Ask your happiest clients for an introduction this week, because they already trust you. Then pick 1 industry and build a page for it while you wait to hear back.')]
 
 def waffle(n):
@@ -45,7 +48,7 @@ def build2(g,foot,write,bc,pub):
 <p class="art-meta"><b>Rohitkumar</b>, Director at High Energy Digital<br><time datetime="{DATE2}">{DAY2}</time>, 4 minute read</p></header>
 <section class="ms" id="calc"><h2>Put your numbers in</h2>
 <form class="calc">{slider('c','Clients you have today',5,60,30)}{slider('w','New clients from referrals a year',0,15,3)}{slider('l','Clients you lose a year',0,15,5)}</form>
-<p class="say" role="status" aria-live="polite"><b>24 clients in 3 years.</b> You need 2 more a year from somewhere else just to stay at 30.</p><p class="key">White dots are new clients. Small dark ones have left.</p></section>
+<p class="say" role="status" aria-live="polite"><b>24 clients in 3 years.</b> You need 2 more a year from somewhere else just to stay at 30.</p><p class="key">White dots are new clients. Small dark ones have left.</p><button type="button" class="shr">Copy a link to these numbers</button></section>
 </div>
 <div class="st-art"><canvas role="img" aria-label="A web of dots. Each dot is a client, and lines join the clients who came by referral. Dots go dark as clients leave over 3 years."></canvas><p class="yr" aria-hidden="true"><b>30</b><span>clients today</span></p></div>
 </div>
@@ -54,7 +57,7 @@ def build2(g,foot,write,bc,pub):
 <figure><div class="wf">{''.join(f'<div>{waffle(n)}<b>{n}%</b><span>{w}</span></div>' for w,n in CH)}</div>
 <figcaption class="fig-n">Source: <a href="{SURVEY}" rel="noopener">MSP Success reader survey, December 2025</a>. The magazine didn’t say how many people answered, so treat it as a guide.</figcaption></figure>
 <div class="col"><p>In the same survey, 70% said a lead takes 3 to 6 months to become a client. If work looks thin today, the cause is probably months old, and what you start this week will show up a few months from now.</p></div></section>
-<section class="read"><h2>6 ways to fill the gap</h2>
+<section class="read"><h2>6 ways to get more MSP clients</h2>
 <div class="col"><p>This is the order we’d do them in. Start at the top and add the next one when the last is running.</p></div>
 <ol class="ways">{''.join(f'<li><h3>{a}</h3><div><p>{b}</p><p class="wk"><b>This week:</b> {c}</p></div></li>' for a,b,c in WAYS)}</ol></section>
 <section class="read" id="email"><h2>The referral email to copy</h2>

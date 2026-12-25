@@ -12,6 +12,7 @@ if (wrap) {
   const dots = pos.map(() => ({ r: 0, l: 0, n: 0 })); let sc = 0.07;
   let born, gone, year = 0, tY = 0;
 
+  if (full) { const q = new URLSearchParams(location.search); [ic, iw, il].forEach((e) => { const v = parseInt(q.get(e.id), 10); if (v >= +e.min && v <= +e.max) e.value = v; }); }
   function plan() {
     const c = +ic.value, w = +iw.value, l = +il.value; born = new Array(MAX).fill(9); gone = new Array(MAX).fill(9);
     for (let i = 0; i < c; i++) born[i] = 0;
@@ -61,6 +62,12 @@ if (wrap) {
   if (full) [ic, iw, il].forEach((e) => e.addEventListener('input', () => { if (!still) year = 3; input(); }));
   if (full) wrap.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
   input(); snap();
+  const shr = wrap.querySelector('.shr');
+  if (shr) shr.addEventListener('click', async () => {
+    const u = `${location.origin}${location.pathname}?c=${ic.value}&w=${iw.value}&l=${il.value}#calc`;
+    try { await navigator.clipboard.writeText(u); shr.textContent = 'Link copied'; } catch (e) { history.replaceState(null, '', u); shr.textContent = 'The link is in your address bar'; }
+    setTimeout(() => { shr.textContent = 'Copy a link to these numbers'; }, 2600);
+  });
   new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(cv);
   if (still) addEventListener('resize', () => paint(0)); else requestAnimationFrame(loop);
 }
