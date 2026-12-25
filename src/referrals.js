@@ -36,7 +36,7 @@ if (wrap) {
     const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
     if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
-    const wide = full && innerWidth > 860, S = wide ? Math.min(w - 80, h - 170) : Math.min(w, h - (full ? 34 : 0)) * (full ? 1 : 0.92), cx = wide ? w - 40 - S / 2 : w / 2, cy = wide || !full ? h / 2 : S / 2 + 2, t = still ? 0 : now / 1000, u = sc * S;
+    const wide = full && innerWidth > 860, S = wide ? Math.min(w - 80, h - 170) : Math.min(w, h - (full ? 44 : 0)) * (full ? 1 : 0.92), cx = wide ? w - 40 - S / 2 : w / 2, cy = wide || !full ? h / 2 : S / 2 + 2, t = still ? 0 : now / 1000, u = sc * S;
     const P = (i) => { const s = 1 + 0.012 * Math.sin(t * 0.8 + i); return [cx + pos[i][0] * u * s, cy + pos[i][1] * u * s]; };
     x.lineCap = 'round';
     for (let i = 1; i < MAX; i++) { const a = dots[i], b = dots[par[i]], k = Math.min(a.r, 1) * (0.16 + 0.84 * Math.min(a.l, b.l)); if (k < 0.03) continue; const p = P(i), q = P(par[i]); x.globalAlpha = k * 0.62; x.strokeStyle = '#e05cc4'; x.lineWidth = Math.max(1.2, u * 0.09); x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(q[0] + (p[0] - q[0]) * Math.min(1, a.r), q[1] + (p[1] - q[1]) * Math.min(1, a.r)); x.stroke(); }

@@ -128,7 +128,7 @@
 #calc{scroll-margin-top:72px}
 #check,#email{scroll-margin-top:20px}
 @media (max-width:860px){
-#calc{scroll-margin-top:43svh}
+#calc{scroll-margin-top:calc(43svh - 6px)}
 .duo{grid-template-columns:minmax(0,1fr)}
 .st{grid-template-columns:minmax(0,1fr)}
 .st-art{grid-column:1;grid-row:1;height:43svh;top:0;z-index:3;padding:84px 0 10px;display:block;margin:0 calc(-1*clamp(22px,5vw,64px));background:linear-gradient(#0a0308 88%,rgba(10,3,8,0))}
@@ -143,7 +143,9 @@
 .ckr textarea{height:200px}
 .rf .ms:last-child{min-height:0;padding:34px 0 10px}
 .calc{gap:16px;margin-top:22px}.sl output{font-size:28px}
-.yr{bottom:2px}.yr b{font-size:28px}.yr span{font-size:15px;min-width:0}
+.rf .st-art{background:#0a0308}
+.rf .st-art::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(#0a0308,rgba(10,3,8,0));pointer-events:none}
+.yr{bottom:8px}.yr b{font-size:28px}.yr span{font-size:15px;min-width:0}
 .wf{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}
 .ways li{grid-template-columns:minmax(0,1fr);padding:26px 0}
 }
